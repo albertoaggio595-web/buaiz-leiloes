@@ -1,0 +1,2 @@
+
+async function loadFeatured(){ try{ const res = await fetch('/api/auctions'); const data = await res.json(); const f = document.getElementById('featured'); f.innerHTML=''; data.slice(0,6).forEach(a=>{ const el=document.createElement('div'); el.className='card'; el.innerHTML=`<img src="${a.image||'images/placeholder.png'}"><h3>${a.title}</h3><p class="price">R$ ${Number(a.current_price).toFixed(2)}</p><a class="btn" href="auction.html?id=${a.id}">Ver</a>`; f.appendChild(el); }); }catch(e){ console.error(e); } } window.onload = loadFeatured;
